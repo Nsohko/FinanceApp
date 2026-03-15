@@ -1,9 +1,13 @@
-import { Platform, StyleSheet, ScrollView } from 'react-native';
+import { router } from 'expo-router';
+import { useFocusEffect } from '@react-navigation/native';
+import { useCallback, useState } from 'react';
+import { Platform, Pressable, StyleSheet, ScrollView } from 'react-native';
 
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
+import { getTotalBalance } from '@/lib/db/queries';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 const cardShadow = Platform.select({
@@ -17,9 +21,23 @@ const cardShadow = Platform.select({
   default: {},
 });
 
+function formatCurrency(value: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  }).format(value);
+}
+
 export default function HomeScreen() {
   const colorScheme = useColorScheme() ?? 'light';
   const colors = Colors[colorScheme];
+  const [balance, setBalance] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      setBalance(getTotalBalance());
+    }, []),
+  );
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
@@ -45,10 +63,10 @@ export default function HomeScreen() {
             Total Balance
           </ThemedText>
           <ThemedText type="title" style={[styles.balance, { color: colors.primary }]}>
-            $0.00
+            {formatCurrency(balance)}
           </ThemedText>
           <ThemedText style={{ color: colors.icon, marginTop: 6, fontSize: 14 }}>
-            Add accounts to get started
+            {balance === 0 ? 'Add accounts to get started' : 'Net worth (assets − debits)'}
           </ThemedText>
         </ThemedView>
 
@@ -56,36 +74,40 @@ export default function HomeScreen() {
           Quick actions
         </ThemedText>
         <ThemedView style={styles.actionsRow}>
-          <ThemedView
-            style={[
-              styles.actionCard,
-              { backgroundColor: colors.card },
-              cardShadow,
-            ]}
-            lightColor={colors.card}
-            darkColor={colors.card}>
-            <ThemedView style={[styles.iconCircle, { backgroundColor: `${colors.primary}18` }]}>
-              <IconSymbol name="creditcard.fill" size={24} color={colors.primary} />
+          <Pressable onPress={() => router.push('/add-asset')}>
+            <ThemedView
+              style={[
+                styles.actionCard,
+                { backgroundColor: colors.card },
+                cardShadow,
+              ]}
+              lightColor={colors.card}
+              darkColor={colors.card}>
+              <ThemedView style={[styles.iconCircle, { backgroundColor: `${colors.primary}18` }]}>
+                <IconSymbol name="creditcard.fill" size={24} color={colors.primary} />
+              </ThemedView>
+              <ThemedText type="defaultSemiBold" style={[styles.actionLabel, { color: colors.text }]}>
+                Add Asset
+              </ThemedText>
             </ThemedView>
-            <ThemedText type="defaultSemiBold" style={[styles.actionLabel, { color: colors.text }]}>
-              Add Asset
-            </ThemedText>
-          </ThemedView>
-          <ThemedView
-            style={[
-              styles.actionCard,
-              { backgroundColor: colors.card },
-              cardShadow,
-            ]}
-            lightColor={colors.card}
-            darkColor={colors.card}>
-            <ThemedView style={[styles.iconCircle, { backgroundColor: `${colors.primary}18` }]}>
-              <IconSymbol name="doc.text.fill" size={24} color={colors.primary} />
+          </Pressable>
+          <Pressable onPress={() => router.push('/add-debit')}>
+            <ThemedView
+              style={[
+                styles.actionCard,
+                { backgroundColor: colors.card },
+                cardShadow,
+              ]}
+              lightColor={colors.card}
+              darkColor={colors.card}>
+              <ThemedView style={[styles.iconCircle, { backgroundColor: `${colors.primary}18` }]}>
+                <IconSymbol name="doc.text.fill" size={24} color={colors.primary} />
+              </ThemedView>
+              <ThemedText type="defaultSemiBold" style={[styles.actionLabel, { color: colors.text }]}>
+                Add Debit
+              </ThemedText>
             </ThemedView>
-            <ThemedText type="defaultSemiBold" style={[styles.actionLabel, { color: colors.text }]}>
-              Add Debit
-            </ThemedText>
-          </ThemedView>
+          </Pressable>
         </ThemedView>
       </ThemedView>
     </ScrollView>

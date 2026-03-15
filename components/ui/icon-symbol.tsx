@@ -20,6 +20,7 @@ const MAPPING = {
   'chevron.right': 'chevron-right',
   'creditcard.fill': 'credit-card',
   'doc.text.fill': 'receipt',
+  'plus': 'add',
 } as IconMapping;
 
 /**
