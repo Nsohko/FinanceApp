@@ -21,6 +21,8 @@ const MAPPING = {
   'creditcard.fill': 'credit-card',
   'doc.text.fill': 'receipt',
   'plus': 'add',
+  'plus.circle.fill': 'add-circle',
+  'line.3.horizontal.decrease.circle': 'tune',
 } as IconMapping;
 
 /**

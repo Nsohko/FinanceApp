@@ -46,14 +46,6 @@ export default function RootLayout() {
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-          <Stack.Screen
-            name="add-asset"
-            options={{ presentation: 'modal', title: 'Add Asset' }}
-          />
-          <Stack.Screen
-            name="add-debit"
-            options={{ presentation: 'modal', title: 'Add Debit' }}
-          />
         </Stack>
         <StatusBar style="auto" />
       </DatabaseProvider>

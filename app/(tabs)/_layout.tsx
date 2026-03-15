@@ -41,17 +41,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="assets"
+        name="add"
         options={{
-          title: 'Assets',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="creditcard.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="debits"
-        options={{
-          title: 'Debits',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="doc.text.fill" color={color} />,
+          title: 'Add',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="plus.circle.fill" color={color} />,
         }}
       />
     </Tabs>
